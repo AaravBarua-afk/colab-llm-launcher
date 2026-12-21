@@ -5,9 +5,6 @@ title: "[feat]: "
 labels: enhancement
 ---
 
-> [!NOTE]
-> **Contributors:** If you plan to claim or work on this issue (or open a PR), please **star this repository first** — see [`CONTRIBUTING.md`](../../CONTRIBUTING.md#before-you-contribute-star-requirement).
-
 ## Problem or Goal
 
 <!-- What model preset, GPU provisioning improvement, or API capability is needed? -->

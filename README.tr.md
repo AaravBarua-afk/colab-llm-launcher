@@ -140,10 +140,10 @@ Colab Compute Unit harcamasını durdurmak için işiniz bittiğinde **mutlaka**
 
 ---
 
-## m3lon'un diğer projeleri
+## omerdeb'in diğer projeleri
 
 [Computer Use Linux](https://github.com/omerdeb/computer-use-linux) ([site](https://computeruselinux.vercel.app)) · [Zen Browser Lite](https://github.com/omerdeb/zen-browser-lite) ([site](https://zenbrowserlite.vercel.app)) · [NexGuard](https://github.com/omerdeb/nexguard) ([site](https://nexguard.duckdns.org)) · [MAD68 HE Studio](https://github.com/omerdeb/mad68-linux) · [YouTube](https://www.youtube.com/@omerdeb)
 
 ---
 
-Maintained by [m3lon](https://github.com/omerdeb).
+Maintained by [omerdeb](https://github.com/omerdeb).
