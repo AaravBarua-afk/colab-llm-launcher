@@ -42,7 +42,7 @@ Desteklenen modelleri terminalde görmek için:
 ## Kurulum ve Hızlı Başlangıç
 
 ```bash
-git clone https://github.com/m3lonxd/colab-llm-launcher.git
+git clone https://github.com/omerdeb/colab-llm-launcher.git
 cd colab-llm-launcher
 ```
 
@@ -142,8 +142,8 @@ Colab Compute Unit harcamasını durdurmak için işiniz bittiğinde **mutlaka**
 
 ## m3lon'un diğer projeleri
 
-[Computer Use Linux](https://github.com/m3lonxd/computer-use-linux) ([site](https://computeruselinux.vercel.app)) · [Zen Browser Lite](https://github.com/m3lonxd/zen-browser-lite) ([site](https://zenbrowserlite.vercel.app)) · [NexGuard](https://github.com/m3lonxd/nexguard) ([site](https://nexguard.duckdns.org)) · [MAD68 HE Studio](https://github.com/m3lonxd/mad68-linux) · [YouTube](https://www.youtube.com/@m3lonxd)
+[Computer Use Linux](https://github.com/omerdeb/computer-use-linux) ([site](https://computeruselinux.vercel.app)) · [Zen Browser Lite](https://github.com/omerdeb/zen-browser-lite) ([site](https://zenbrowserlite.vercel.app)) · [NexGuard](https://github.com/omerdeb/nexguard) ([site](https://nexguard.duckdns.org)) · [MAD68 HE Studio](https://github.com/omerdeb/mad68-linux) · [YouTube](https://www.youtube.com/@m3lonxd)
 
 ---
 
-Maintained by [m3lon (m3lonxd)](https://github.com/m3lonxd).
+Maintained by [m3lon](https://github.com/omerdeb).

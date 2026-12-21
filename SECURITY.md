@@ -2,7 +2,7 @@
 
 ## Scope
 
-This policy covers the launcher and provisioning scripts in `m3lonxd/colab-llm-launcher`:
+This policy covers the launcher and provisioning scripts in `omerdeb/colab-llm-launcher`:
 
 - `launch.sh` — Colab VM allocation, key provisioning, and remote orchestration
 - `remote_provision.sh` — Remote Project Maya build, model download/pack, and loopback server launch
@@ -37,6 +37,6 @@ Upstream components (`google-colab-cli`, `mw00/project-maya`, `ggml-org/llama.cp
 
 Please report security issues privately through GitHub Security Advisories:
 
-- <https://github.com/m3lonxd/colab-llm-launcher/security/advisories/new>
+- <https://github.com/omerdeb/colab-llm-launcher/security/advisories/new>
 
 Do not open public GitHub issues for sensitive vulnerabilities. Include affected script(s), flags/environment variables, reproduction steps, and observed impact.
