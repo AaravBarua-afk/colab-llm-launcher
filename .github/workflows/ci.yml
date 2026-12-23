@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Lint shell scripts with ShellCheck
+        run: shellcheck ./*.sh tests/*.sh
       - name: Syntax check shell scripts
         run: bash -n ./*.sh tests/*.sh
       - name: Run offline smoke and CLI tests

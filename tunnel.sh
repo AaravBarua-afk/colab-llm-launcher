@@ -185,6 +185,7 @@ run_tunnel_loop() {
   local ssh_pid=""
   local stop_requested=0
 
+  # shellcheck disable=SC2317
   _on_exit() {
     stop_requested=1
     if [[ -n "$ssh_pid" ]]; then
