@@ -7,6 +7,7 @@ A="${ROOT_DIR}/test_api.sh"
 rc=0
 "$A" --bogus >/dev/null 2>&1 || rc=$?
 [[ "$rc" == "2" ]] || { echo "FAIL unknown arg exit $rc" >&2; exit 1; }
+# shellcheck disable=SC2086
 for bad in "--port 0" "--port abc" "--timeout 0" "--timeout -1"; do
   rc=0; "$A" $bad >/dev/null 2>&1 || rc=$?
   [[ "$rc" == "2" ]] || { echo "FAIL '$bad' exit $rc" >&2; exit 1; }
@@ -16,7 +17,9 @@ port_file="$(mktemp)"
 server_pid=""
 cleanup() {
   rm -f -- "$port_file"
-  [[ -n "$server_pid" ]] && kill "$server_pid" 2>/dev/null || true
+  if [[ -n "$server_pid" ]]; then
+    kill "$server_pid" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 

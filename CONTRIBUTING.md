@@ -12,19 +12,19 @@ CI runs on every push to `main` and every pull request via `.github/workflows/ci
    bash -n ./*.sh tests/*.sh
    ```
 
-2. **Offline smoke tests:**
+2. **ShellCheck static analysis:**
+
+   ```bash
+   shellcheck ./*.sh tests/*.sh
+   ```
+
+3. **Offline smoke tests:**
 
    ```bash
    bash tests/smoke_test.sh
    ```
 
    `tests/smoke_test.sh` validates shell syntax across all scripts, unit-tests `is_hard_stop_error` from `launch.sh`, and verifies key safety/regression invariants in `remote_provision.sh` and `tunnel.sh`.
-
-3. **Optional static analysis (if `shellcheck` is installed locally):**
-
-   ```bash
-   shellcheck ./*.sh tests/*.sh
-   ```
 
 ## Live API Smoke Test (Optional)
 
