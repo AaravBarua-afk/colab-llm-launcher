@@ -7,7 +7,14 @@ A="${ROOT_DIR}/test_api.sh"
 rc=0
 "$A" --bogus >/dev/null 2>&1 || rc=$?
 [[ "$rc" == "2" ]] || { echo "FAIL unknown arg exit $rc" >&2; exit 1; }
-for bad in "--port 0" "--port abc" "--timeout 0" "--timeout -1"; do
+bad_cases=(
+  "--port 0"
+  "--port abc"
+  "--timeout 0"
+  "--timeout -1"
+)
+for bad in "${bad_cases[@]}"; do
+  # shellcheck disable=SC2086
   rc=0; "$A" $bad >/dev/null 2>&1 || rc=$?
   [[ "$rc" == "2" ]] || { echo "FAIL '$bad' exit $rc" >&2; exit 1; }
 done
