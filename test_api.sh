@@ -160,16 +160,22 @@ model_id = first_model.get("id")
 if not isinstance(model_id, str) or not model_id.strip():
     raise RuntimeError(f"/v1/models first item missing 'id': {first_model}")
 
+# Select the model dict that matches model_override (or first_model if no override)
+selected_model = first_model
 if model_override:
-    if not any(m.get("id") == model_override for m in models_data if isinstance(m, dict)):
+    for m in models_data:
+        if isinstance(m, dict) and m.get("id") == model_override:
+            selected_model = m
+            break
+    else:
         raise RuntimeError(f"--model '{model_override}' not found in /v1/models")
     model_id = model_override
 
-model_status = (first_model.get("status") or {}).get("value")
+model_status = (selected_model.get("status") or {}).get("value")
 if model_status == "unloaded":
     raise RuntimeError(f"Served model '{model_id}' reports status=unloaded")
 
-ctx_len = first_model.get("context_length") or (first_model.get("meta") or {}).get("n_ctx")
+ctx_len = selected_model.get("context_length") or (selected_model.get("meta") or {}).get("n_ctx")
 if not json_output:
     print(f"  PASS: HTTP {status} ({models_elapsed:.2f}s), model_id={model_id!r}, context_length={ctx_len}")
 results.append({"endpoint": "/v1/models", "status": status, "elapsed": models_elapsed, "model": model_id})
@@ -208,8 +214,9 @@ if stream:
             delta = choices[0].get("delta", {})
             if delta.get("content"):
                 full_content += delta["content"]
-            if delta.get("finish_reason"):
-                finish_reason = delta["finish_reason"]
+            # finish_reason is on choices[0] in OpenAI SSE, not delta
+            if choices[0].get("finish_reason"):
+                finish_reason = choices[0]["finish_reason"]
     if not full_content.strip():
         raise RuntimeError(f"/v1/chat/completions streaming returned empty content: {chunks}")
     content = full_content.strip()
